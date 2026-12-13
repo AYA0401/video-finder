@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>디테일수학 복습 영상 모음</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<!-- 카톡에 링크를 붙이면 뜨는 미리보기 (카톡은 화면 코드를 안 돌리므로 모든 묶음이 같은 문구다) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="디테일수학 복습 영상 모음">
+<meta property="og:description" content="보고 싶은 영상을 하나씩 눌러서 보세요">
+<meta property="og:image" content="https://aya0401.github.io/video-finder/m/og.png">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="400">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Gothic+A1:wght@800;900&display=swap">
+<style>
+/* 학생이 카톡 링크로 여는 화면. 묶음 이름 → (단원이 여럿이면 단원 제목) → 번호 붙은 영상 목록. 한 줄 전체가 단추다. 풀영상은 목차를 펼쳐 그 장면부터. 색은 영상찾기와 같다.
+   영상이 하나뿐이면(v/번호.html 로 온 것) 위에 영상, 아래에 목차: 목차를 누르면 이 화면에서 바로 그 장면이 나온다. 영상은 내려도 위에 붙어 있다. */
+:root {
+  --paper: #f6f8fb; --grid: #e3e9f2; --card: #ffffff; --ink: #18222f; --muted: #5d6b7d;
+  --line: #d7dfea; --accent: #1d5fd1; --accent-soft: #e4edfc;
+  --f-head: "Gothic A1", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #10161f; --grid: #18212d; --card: #172030; --ink: #e8eef6; --muted: #98a6b8;
+    --line: #273345; --accent: #7aa8ff; --accent-soft: #1d2b44; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: var(--f-body); font-size: 16px; line-height: 1.5; color: var(--ink); background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: calc(22px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.who { margin: 0; font-size: 0.85rem; color: var(--muted); }
+h1 { margin: 2px 0 4px; font-family: var(--f-head); font-weight: 900; font-size: 1.5rem; line-height: 1.3; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+.how { margin: 0 0 16px; font-size: 0.9rem; color: var(--muted); }
+ol { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+li + li { border-top: 1px solid var(--line); }
+h2 { margin: 20px 2px 8px; font-family: var(--f-head); font-weight: 900; font-size: 1.1rem; line-height: 1.35; word-break: keep-all; }
+.toc summary { list-style: none; cursor: pointer; display: flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 0.9rem; font-weight: 700; color: var(--accent); border-top: 1px dashed var(--line); }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after { content: ""; width: 7px; height: 7px; margin: -4px 0 0 10px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+.toc[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.toc a { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 6px; align-items: baseline; min-height: 44px; padding: 10px 14px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; font-size: 0.94rem; line-height: 1.45; overflow-wrap: anywhere; }
+.toc a:hover, .toc a:active { background: var(--accent-soft); }
+.toc a b { color: var(--accent); font-variant-numeric: tabular-nums; }
+summary:focus-visible, .toc a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { .toc summary::after { transition: none; } }
+.row { display: grid; grid-template-columns: 1.6rem 112px minmax(0, 1fr); gap: 10px; align-items: center; padding: 12px 12px 12px 8px; color: inherit; text-decoration: none; }
+.row:hover, .row:active { background: var(--accent-soft); }
+.row:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.no { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
+.pic { aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--line); }
+.pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.txt { min-width: 0; display: grid; gap: 2px; }
+.t { font-weight: 700; font-size: 1rem; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.b { font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.seen { display: none; color: var(--accent); font-weight: 700; }
+.row[data-seen] .seen { display: inline; }
+.row[data-seen] .t { color: var(--muted); font-weight: 500; }
+/* 영상 하나 + 목차 */
+.play { position: sticky; top: 0; z-index: 3; margin: 0 calc(-1 * max(16px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); aspect-ratio: 16 / 9; background: #0b1016; overflow: hidden; }
+.play iframe, .play .start { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.play .start { padding: 0; background: none; cursor: pointer; }
+.play .start img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.play .start::after { content: ""; position: absolute; left: 50%; top: 50%; width: 72px; height: 52px; margin: -26px 0 0 -36px; border-radius: 14px; background: rgba(11, 16, 22, .78) no-repeat 54% 50% / 24px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 1l19 11L3 23z' fill='%23fff'/%3E%3C/svg%3E"); }
+.play .start:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.play .stop { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 10px; padding: 16px; text-align: center; color: #e8eef6; font-size: 0.95rem; }
+.play .stop a { color: #fff; font-weight: 700; padding: 10px 16px; border: 1px solid #ffffff66; border-radius: 10px; text-decoration: none; }
+.chaphead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 16px 2px 8px; }
+.chaphead h2 { margin: 0; }
+.chaphead a { flex: none; font-size: 0.86rem; color: var(--accent); font-weight: 700; padding: 8px 0; text-underline-offset: 3px; }
+.chap { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr); gap: 8px; align-items: center; min-height: 52px; padding: 11px 14px; color: inherit; text-decoration: none; line-height: 1.45; overflow-wrap: anywhere; }
+.chap:hover, .chap:active { background: var(--accent-soft); }
+.chap:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.chap b { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chap b::before { content: ""; display: inline-block; width: 0; height: 0; margin-right: 7px; border: solid transparent; border-width: 5px 0 5px 8px; border-left-color: var(--accent); }
+.chap[aria-current] { background: var(--accent); color: var(--card); font-weight: 700; }
+.chap[aria-current] b { color: inherit; } .chap[aria-current] b::before { border-left-color: currentColor; }
+li.unit { padding: 9px 14px 7px; font-size: 0.84rem; font-weight: 700; color: var(--muted); background: var(--paper); }
+@media (min-width: 712px) { .play { margin-inline: 0; border-radius: 14px; top: 10px; } }
+@media (max-height: 480px) { .play { position: static; } }
+.note { margin: 14px 2px 0; font-size: 0.85rem; color: var(--muted); }
+.empty { padding: 28px 16px; text-align: center; color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 14px; }
+@media (max-width: 350px) { .row { grid-template-columns: 1.4rem 92px minmax(0, 1fr); gap: 8px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="who">박상아의 디테일수학</p>
+  <h1 id="name">복습 영상 모음</h1>
+  <p class="how" id="how">영상을 불러오는 중이에요…</p>
+  <div id="list"></div>
+</main>
+<script src="../pack.js"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // 눌러 본 영상은 이 폰에만 적어 둔다 (어디까지 봤는지 학생이 알 수 있게)
+  const 본것읽기 = () => { try { return JSON.parse(localStorage.getItem('본영상') || '[]'); } catch { return []; } };
+  const 본것쓰기 = (a) => { try { localStorage.setItem('본영상', JSON.stringify(a.slice(-500))); } catch {} };
+  const 안내 = (글) => { $('#how').textContent = ''; $('#list').innerHTML = `<div class="empty">${글}</div>`; };
+
+  function 그리기(전체, 과정표) {
+    const { 이름, 영상들, 빠진 } = 묶음.풀기(location.search, 전체);
+    if (!영상들.length) return 안내('이 링크에서 영상을 찾지 못했어요. 링크가 잘렸을 수 있으니 선생님께 다시 보내 달라고 해 주세요.');
+    if (영상들.length === 1 && 묶음.목차뽑기(영상들[0]).length > 1) return 하나그리기(영상들[0], 이름 === 묶음.기본이름(영상들) ? '' : 이름, 과정표);
+    document.title = `${이름} · 디테일수학`;
+    $('#name').textContent = 이름;
+    $('#how').textContent = `영상 ${영상들.length}개 · 보고 싶은 것을 누르면 유튜브로 열려요`;
+    const 본 = new Set(본것읽기());
+    const 줄 = (v, i) => {
+      const { 제목 } = 묶음.제목나누기(v.t), 목차 = 묶음.목차뽑기(v);
+      return `<li><a class="row" href="https://youtu.be/${v.i}" target="_blank" rel="noopener" data-id="${v.i}"${본.has(v.i) ? ' data-seen' : ''}>
+        <span class="no">${i + 1}</span>
+        <span class="pic"><img src="https://i.ytimg.com/vi/${v.i}/mqdefault.jpg" alt="" width="320" height="180"${i > 5 ? ' loading="lazy"' : ''}></span>
+        <span class="txt"><span class="t">${esc(제목)}</span><span class="b">${[묶음.종류이름[v.y], 묶음.시간(v.l), esc(묶음.책들(v).join(', '))].filter(Boolean).join(' · ')}<span class="seen"> · 눌러 봤어요 ✓</span></span></span>
+      </a>${목차.length > 2 ? `<details class="toc"><summary>목차에서 골라 보기 (${목차.length})</summary>${목차.map(([초, 글]) => `<a href="https://youtu.be/${v.i}?t=${초}" target="_blank" rel="noopener" data-id="${v.i}"><b>${묶음.시간(초)}</b><span>${esc(글)}</span></a>`).join('')}</details>` : ''}</li>`;
+    };
+    // 단원이 바뀌는 자리마다 제목을 단다. 같은 단원이 여기저기 흩어진 순서(선생님이 섞어 놓은 것)면 제목 없이 한 줄로
+    const 단 = 묶음.묶음단원(영상들), 단원 = 영상들.map((v, i) => 묶음.단원이름(v, 과정표, 단[i])), 덩이 = [];
+    영상들.forEach((v, i) => { if (!i || 단원[i] !== 단원[i - 1]) 덩이.push({ 제목: 단원[i], 줄들: [] }); 덩이.at(-1).줄들.push(줄(v, i)); });
+    const 나눔 = 덩이.length > 1 && 덩이.length === new Set(단원).size;
+    $('#list').innerHTML = (나눔 ? 덩이.map((d) => `<h2>${esc(d.제목 || '여러 단원 · 시험 대비')}</h2><ol>${d.줄들.join('')}</ol>`).join('') : `<ol>${덩이.flatMap((d) => d.줄들).join('')}</ol>`) +
+      (빠진 ? `<p class="note">영상 ${빠진}개는 지금 볼 수 없어서 뺐어요.</p>` : '');
+  }
+
+  // ── 영상 하나: 목차를 누르면 여기서 바로 그 장면이 나온다 (유튜브 재생 상자를 얹는다). 여기서 못 트는 폰이면 누를 때 유튜브로 열린다 ──
+  function 하나그리기(v, 이름, 과정표) {
+    const { 제목 } = 묶음.제목나누기(v.t), 장 = 묶음.목차뽑기(v), 줄단 = 묶음.줄단원들(v);
+    document.title = `${이름 || 제목} · 디테일수학`;
+    $('#name').textContent = 이름 || 제목;
+    $('#how').textContent = [이름 && 제목, 묶음.시간(v.l), 묶음.책들(v).join(', ')].filter(Boolean).join(' · ');
+    // 여러 단원 영상이면 단원이 바뀌는 자리에 이름을 적는다 (너무 자주 바뀌면 오히려 어지러우니 뺀다)
+    const 키 = 장.map((_, i) => (줄단[i] || []).join()), 바뀜 = 키.filter((k, i) => i && k !== 키[i - 1]).length, 단원말 = 줄단.length === 장.length && 바뀜 && 바뀜 <= 장.length / 3;
+    $('#list').innerHTML = `<div class="play" id="play"><button type="button" class="start" aria-label="처음부터 보기"><img src="https://i.ytimg.com/vi/${v.i}/hqdefault.jpg" alt=""></button></div>
+      <div class="chaphead"><h2>보고 싶은 부분을 누르세요</h2><a id="app" href="https://youtu.be/${v.i}" target="_blank" rel="noopener">유튜브로 열기</a></div>
+      <ol>${장.map(([초, 글], i) => (단원말 && (!i || 키[i] !== 키[i - 1]) ? `<li class="unit">${esc(줄단[i].map((n) => 묶음.단원이름(v, 과정표, n)).join(' · '))}</li>` : '') + `<li><a class="chap" href="https://youtu.be/${v.i}?t=${초}" target="_blank" rel="noopener" data-sec="${초}"><b>${묶음.시간(초)}</b><span>${esc(글)}</span></a></li>`).join('')}</ol>`;
+    const 칸들 = [...document.querySelectorAll('.chap')], 상자 = $('#play');
+    let 창 = null, 기계 = null, 막힘 = false, 켠때 = 0;
+    const 켜기표시 = (초) => { let k = -1; 장.forEach(([s], i) => { if (s <= 초 + 0.7) k = i; }); 칸들.forEach((a, i) => { if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
+    const 지금초 = () => { try { return Math.floor(기계.getCurrentTime()); } catch { return 0; } };
+    function 못틂(초) {
+      막힘 = true; 상자.innerHTML = `<div class="stop"><span>이 화면에서는 재생이 안 돼요.<br>목차를 누르면 유튜브에서 그 장면부터 열려요.</span><a href="https://youtu.be/${v.i}?t=${초}" target="_blank" rel="noopener">유튜브로 보기</a></div>`;
+      칸들.forEach((a) => a.removeAttribute('aria-current'));
+    }
+    const 잇기 = () => { if (창 && !기계 && window.YT?.Player) 기계 = new YT.Player(창, { events: { onError: () => 못틂(켠때) } }); };
+    function 틀기(초) {
+      본것쓰기([...본것읽기().filter((x) => x !== v.i), v.i]); 켠때 = 초; 켜기표시(초);
+      if (기계?.seekTo) { 기계.seekTo(초, true); 기계.playVideo(); return; }
+      기계 = null; 창 = document.createElement('iframe');       // 누른 그 순간에 만들어야 폰에서 소리까지 바로 나온다
+      창.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; 창.allowFullscreen = true; 창.referrerPolicy = 'strict-origin-when-cross-origin'; 창.title = 제목;
+      창.src = `https://www.youtube.com/embed/${v.i}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&start=${초}&origin=${encodeURIComponent(location.origin)}`;
+      상자.replaceChildren(창); 잇기();
+    }
+    window.onYouTubeIframeAPIReady = 잇기;
+    document.head.append(Object.assign(document.createElement('script'), { src: 'https://www.youtube.com/iframe_api', async: true }));
+    setInterval(() => { if (기계?.getPlayerState?.() === 1) 켜기표시(지금초()); }, 700);
+    상자.addEventListener('click', (e) => { if (e.target.closest('.start')) 틀기(0); });
+    칸들.forEach((a) => a.addEventListener('click', (e) => { if (막힘 || e.ctrlKey || e.metaKey) return; e.preventDefault(); 틀기(Number(a.dataset.sec)); }));
+    $('#app').addEventListener('click', (e) => { const 초 = 지금초(); e.currentTarget.href = `https://youtu.be/${v.i}${초 > 3 ? '?t=' + 초 : ''}`; try { 기계.pauseVideo(); } catch {} });
+  }
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-id]'); if (!a) return;
+    a.closest('li').querySelector('.row').dataset.seen = '';
+    본것쓰기([...본것읽기().filter((x) => x !== a.dataset.id), a.dataset.id]);
+  });
+
+  fetch('../list.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => 그리기(d.영상, d.과정))
+    .catch(() => 안내('영상 목록을 못 불러왔어요. 인터넷을 확인하고 새로고침해 주세요.'));
+})();
+</script>
+</body>
+</html>
